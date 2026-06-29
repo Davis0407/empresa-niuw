@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administrativo</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef2f7;
+}
+
+header{
+background:#1e3a8a;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header button{
+padding:10px 20px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+align-items:center;
+height:80vh;
+}
+
+h1{
+font-size:120px;
+color:#2563eb;
+text-shadow:4px 4px 10px rgba(0,0,0,.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2 id="bienvenida"></h2>
+
+<button onclick="cerrarSesion()">Cerrar sesión</button>
+
+</header>
+
+<div class="container">
+<h1>PAGAME</h1>
+</div>
+
+<script>
+
+let usuario = JSON.parse(localStorage.getItem("sesion"));
+
+if(!usuario){
+window.location="index.html";
+}
+
+document.getElementById("bienvenida").innerHTML="Bienvenido, " + usuario.nombre;
+
+function cerrarSesion(){
+localStorage.removeItem("sesion");
+window.location="index.html";
+}
+
+</script>
+
+</body>
+</html>
